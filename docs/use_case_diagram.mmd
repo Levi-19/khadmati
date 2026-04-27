@@ -1,0 +1,64 @@
+usecaseDiagram
+title Khadamati - Use Case Diagram
+
+actor "العميل" as Client
+actor "العامل" as Worker
+actor "الأدمن" as Admin
+actor "Supabase Auth" as Auth
+
+rectangle "Khadamati System" {
+  (تسجيل / دخول) as UC_Login
+  (إكمال الملف الشخصي) as UC_CompleteProfile
+  (استعراض التصنيفات والخدمات) as UC_Browse
+  (عرض المزودين) as UC_ViewProviders
+  (إنشاء طلب خدمة) as UC_CreateOrder
+  (متابعة/إلغاء الطلب) as UC_TrackCancel
+  (تأكيد الإنجاز) as UC_ConfirmDone
+  (تقييم العامل) as UC_Review
+  (المحادثة وإرسال الرسائل) as UC_Chat
+  (استقبال الإشعارات) as UC_Notify
+
+  (إدارة ملف العامل) as UC_WorkerProfile
+  (اختيار الخدمات ونطاق العمل) as UC_WorkerSetup
+  (رفع معرض الأعمال) as UC_Portfolio
+  (قبول/رفض/تنفيذ الطلب) as UC_WorkerOrders
+
+  (إدارة الخدمات والتصنيفات) as UC_AdminServices
+  (إدارة المستخدمين والعمال) as UC_AdminUsers
+  (مراجعة الطلبات والتدخل) as UC_AdminOrders
+  (مراجعة سجل التدقيق) as UC_Audit
+}
+
+Client --> UC_Login
+Worker --> UC_Login
+Admin --> UC_Login
+Auth --> UC_Login
+
+Client --> UC_CompleteProfile
+Client --> UC_Browse
+Client --> UC_ViewProviders
+Client --> UC_CreateOrder
+Client --> UC_TrackCancel
+Client --> UC_ConfirmDone
+Client --> UC_Review
+Client --> UC_Chat
+Client --> UC_Notify
+
+Worker --> UC_CompleteProfile
+Worker --> UC_WorkerProfile
+Worker --> UC_WorkerSetup
+Worker --> UC_Portfolio
+Worker --> UC_WorkerOrders
+Worker --> UC_Chat
+Worker --> UC_Notify
+
+Admin --> UC_AdminServices
+Admin --> UC_AdminUsers
+Admin --> UC_AdminOrders
+Admin --> UC_Audit
+
+UC_CreateOrder .> UC_Notify : <<include>>
+UC_WorkerOrders .> UC_Notify : <<include>>
+UC_Review .> UC_Notify : <<include>>
+UC_Chat .> UC_Notify : <<include>>
+UC_Review .> UC_ConfirmDone : <<extend>>
